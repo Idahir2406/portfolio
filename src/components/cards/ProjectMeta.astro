@@ -1,0 +1,26 @@
+---
+interface Props {
+  index: number;
+  category: string;
+  period: string;
+}
+
+const { index, category, period } = Astro.props;
+---
+
+<p class="meta">
+  <span>{String(index).padStart(2, '0')} / {category}</span>
+  <span>{period}</span>
+</p>
+
+<style>
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+</style>

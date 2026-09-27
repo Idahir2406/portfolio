@@ -1,0 +1,37 @@
+---
+import type { Stat } from '@lib/cms/types';
+
+interface Props {
+  stat: Stat;
+  size?: 'md' | 'lg';
+}
+
+const { stat, size = 'lg' } = Astro.props;
+---
+
+<div class:list={['stat', `stat--${size}`]}>
+  <dt class="stat__label">{stat.label}</dt>
+  <dd class="stat__value">{stat.value}</dd>
+</div>
+
+<style>
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+  .stat__value {
+    margin: 0;
+    font-family: var(--font-display);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+  }
+  .stat__label {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+  .stat--lg .stat__value { font-size: var(--text-3xl); }
+  .stat--md .stat__value { font-size: var(--text-2xl); }
+  .stat--md .stat__label { font-size: var(--text-xs); }
+</style>

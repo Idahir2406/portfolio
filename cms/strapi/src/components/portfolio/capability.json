@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_portfolio_capability",
+  "info": {
+    "displayName": "Capability"
+  },
+  "options": {},
+  "attributes": {
+    "index": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    }
+  }
+}

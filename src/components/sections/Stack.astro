@@ -1,0 +1,60 @@
+---
+import type { Capability, SectionCopy, StackRow } from '@lib/cms/types';
+import Container from '@components/ui/Container.astro';
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import Marquee from '@components/widgets/Marquee.astro';
+import CapabilityItem from '@components/cards/CapabilityItem.astro';
+
+interface Props {
+  section: SectionCopy;
+  rows: StackRow[];
+  capabilities: Capability[];
+}
+
+const { section, rows, capabilities } = Astro.props;
+---
+
+<section id="stack" class="stack" aria-labelledby="stack-title">
+  <Container>
+    <SectionHeader section={section} id="stack-title" />
+  </Container>
+
+  <div class="stack__rows">
+    {rows.map((row) => <Marquee row={row} />)}
+  </div>
+
+  <Container>
+    <ul class="stack__capabilities">
+      {capabilities.map((c) => <CapabilityItem item={c} />)}
+    </ul>
+  </Container>
+</section>
+
+<style>
+  .stack {
+    padding-block: var(--space-16) var(--section-y);
+  }
+  .stack__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stack__capabilities {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-7);
+    margin-top: var(--space-18);
+    border-top: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 980px) {
+    .stack__capabilities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .stack__capabilities {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

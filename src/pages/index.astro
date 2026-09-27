@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/layout/Header.astro';
+import Hero from '@components/sections/Hero.astro';
+import Stats from '@components/sections/Stats.astro';
+import About from '@components/sections/About.astro';
+import Work from '@components/sections/Work.astro';
+import ExperienceSection from '@components/sections/ExperienceSection.astro';
+import Stack from '@components/sections/Stack.astro';
+import Contact from '@components/sections/Contact.astro';
+import { getPortfolio } from '@lib/cms';
+
+const data = await getPortfolio();
+---
+
+<BaseLayout site={data.site}>
+  <Header slot="header" site={data.site} />
+  <Hero site={data.site} />
+  <Stats stats={data.stats} />
+  <About about={data.about} site={data.site} codeStack={data.codeStack} />
+  <Work section={data.work} projects={data.projects} />
+  <ExperienceSection section={data.experienceSection} items={data.experience} />
+  <Stack section={data.stackSection} rows={data.stackRows} capabilities={data.capabilities} />
+  <Contact contact={data.contact} site={data.site} />
+</BaseLayout>

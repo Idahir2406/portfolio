@@ -1,0 +1,68 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon, { type IconName } from './Icon.astro';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  variant?: 'solid' | 'outline';
+  size?: 'md' | 'lg';
+  icon?: IconName;
+  external?: boolean;
+}
+
+const { href, variant = 'outline', size = 'md', icon, external, class: className, ...rest } = Astro.props;
+const externalProps = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a href={href} class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} {...externalProps} {...rest}>
+  <span><slot /></span>
+  {icon && <Icon name={icon} size={size === 'lg' ? 18 : 14} />}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) ease,
+      color var(--duration-fast) ease,
+      border-color var(--duration-fast) ease;
+  }
+  .btn svg {
+    transition: transform var(--duration-base) var(--ease-out-expo);
+  }
+  .btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+  .btn--md {
+    min-height: 44px;
+    padding-inline: var(--space-5);
+    font-size: var(--text-sm);
+  }
+  .btn--lg {
+    min-height: 64px;
+    padding-inline: var(--space-8);
+    font-size: var(--text-lg);
+  }
+  .btn--outline {
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+  .btn--outline:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+  }
+  .btn--solid {
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-weight: 500;
+  }
+  .btn--solid:hover {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+</style>

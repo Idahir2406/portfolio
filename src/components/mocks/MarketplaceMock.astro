@@ -1,0 +1,151 @@
+---
+import Skeleton from '@components/ui/Skeleton.astro';
+import WindowDots from '@components/widgets/WindowDots.astro';
+
+const cards = [
+  ['80%', '40%'], ['70%', '50%'], ['85%', '35%'],
+  ['65%', '45%'], ['75%', '30%'], ['60%', '50%'],
+];
+const chips = [70, 90, 60, 80];
+---
+
+<div class="mock" aria-hidden="true">
+  <div class="browser shot">
+    <div class="browser__bar">
+      <WindowDots size={9} />
+      <span class="browser__url"></span>
+    </div>
+    <div class="browser__body">
+      <div class="search">
+        <span class="search__input"></span>
+        <Skeleton width="110px" height={40} tone="accent" radius={8} />
+      </div>
+      <div class="chips">{chips.map((w) => <span class="chip" style={`width:${w}px`}></span>)}</div>
+      <div class="grid">
+        {
+          cards.map(([a, b]) => (
+            <div class="card">
+              <span class="card__img" />
+              <Skeleton width={a} />
+              <Skeleton width={b} tone="soft" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <span class="phone__notch"></span>
+    <span class="card__img"></span>
+    <Skeleton width="80%" height={8} />
+    <Skeleton width="50%" height={8} tone="soft" />
+    <span class="card__img"></span>
+    <span class="phone__cta"><Skeleton height={30} tone="accent" radius={10} /></span>
+  </div>
+</div>
+
+<style>
+  .mock {
+    position: absolute;
+    inset: 0;
+  }
+  .browser {
+    position: absolute;
+    inset: 48px -40px -40px 48px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: 12px 0 0 0;
+    background: #0b0b0b;
+  }
+  .browser__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .browser__url {
+    height: 22px;
+    flex: 1;
+    max-width: 320px;
+    border-radius: var(--radius-sm);
+    background: #161616;
+  }
+  .browser__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: var(--space-6);
+  }
+  .search {
+    display: flex;
+    gap: 10px;
+  }
+  .search__input {
+    flex: 1;
+    height: 40px;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+  }
+  .chips {
+    display: flex;
+    gap: 8px;
+  }
+  .chip {
+    height: 26px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-strong);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card__img {
+    display: block;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, #242424, #161616);
+  }
+  .phone {
+    position: absolute;
+    right: 48px;
+    bottom: 36px;
+    width: 170px;
+    height: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: var(--radius-2xl);
+    border: 1px solid var(--color-border-strong);
+    background: #0b0b0b;
+    box-shadow: var(--shadow-lg);
+  }
+  .phone .card__img {
+    border-radius: 12px;
+  }
+  .phone__notch {
+    align-self: center;
+    width: 50px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--color-skeleton);
+  }
+  .phone__cta {
+    margin-top: auto;
+  }
+  @media (max-width: 640px) {
+    .phone {
+      display: none;
+    }
+  }
+</style>

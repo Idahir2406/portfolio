@@ -1,0 +1,172 @@
+---
+import type { SiteSettings } from '@lib/cms/types';
+import Button from '@components/ui/Button.astro';
+import Icon from '@components/ui/Icon.astro';
+
+interface Props {
+  site: SiteSettings;
+}
+
+const { site } = Astro.props;
+---
+
+<header class="header anim-drop" data-header>
+  <div class="header__inner">
+    <a href="#top" class="header__logo" aria-label={`${site.firstName} ${site.lastName} — home`}>
+      {site.monogram}<span class="header__dot">.</span>
+    </a>
+
+    <nav class="header__nav" id="site-nav" aria-label="Primary" data-nav>
+      <ul>
+        {
+          site.nav.map((item) => (
+            <li>
+              <a class="header__link" href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      {
+        site.resume && (
+          <Button href={site.resume.href} icon="arrow-down" download>
+            {site.resume.label}
+          </Button>
+        )
+      }
+      <button class="header__toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>
+        <span class="sr-only">Menu</span>
+        <span class="header__toggle-open"><Icon name="menu" size={20} /></span>
+        <span class="header__toggle-close"><Icon name="close" size={20} /></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const header = document.querySelector<HTMLElement>('[data-header]');
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    header?.classList.toggle('is-open', open);
+  };
+
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.querySelectorAll('[data-nav] a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && setOpen(false));
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--color-overlay);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding: var(--space-5) var(--gutter);
+  }
+  .header__logo {
+    font-family: var(--font-display);
+    font-size: 1.875rem;
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+  }
+  .header__dot {
+    color: var(--color-accent);
+  }
+  .header__nav ul {
+    display: flex;
+    gap: var(--space-10);
+  }
+  .header__link {
+    position: relative;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    transition: color var(--duration-fast) ease;
+  }
+  .header__link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--duration-base) var(--ease-in-out-quart);
+  }
+  .header__link:hover {
+    color: var(--color-text);
+  }
+  .header__link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .header__toggle {
+    display: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+  }
+  .header__toggle-close,
+  .is-open .header__toggle-open {
+    display: none;
+  }
+  .is-open .header__toggle-close {
+    display: block;
+  }
+
+  @media (max-width: 860px) {
+    .header__toggle {
+      display: grid;
+    }
+    .header__nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      padding: var(--space-6) var(--gutter) var(--space-8);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      clip-path: inset(0 0 100% 0);
+      visibility: hidden;
+      transition:
+        clip-path var(--duration-base) var(--ease-in-out-quart),
+        visibility 0s linear var(--duration-base);
+    }
+    .is-open .header__nav {
+      clip-path: inset(0 0 0 0);
+      visibility: visible;
+      transition: clip-path var(--duration-base) var(--ease-in-out-quart);
+    }
+    .header__nav ul {
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+    .header__link {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      color: var(--color-text);
+    }
+  }
+</style>

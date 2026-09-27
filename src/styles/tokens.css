@@ -1,0 +1,129 @@
+/* =========================================================================
+   Design tokens
+   1) Primitivos: valores crudos (no usar directamente en componentes)
+   2) Semánticos: lo que consumen los componentes
+   ========================================================================= */
+
+:root {
+  /* ---------- Primitivos: neutros ---------- */
+  --gray-1000: #0a0a0a;
+  --gray-950: #0f0f0f;
+  --gray-900: #131313;
+  --gray-850: #171717;
+  --gray-800: #1b1b1b;
+  --gray-750: #222222;
+  --gray-700: #2c2c2c;
+  --gray-600: #5f5f5b;
+  --gray-500: #7a7a75;
+  --gray-400: #a3a39e;
+  --gray-200: #d6d6d1;
+  --gray-100: #ededea;
+  --white: #ffffff;
+
+  /* ---------- Primitivos: acentos ---------- */
+  --lime-300: #cff26b;
+  --amber-300: #f2b872;
+  --blue-300: #8fb8ff;
+
+  /* ---------- Semánticos: color ---------- */
+  --color-bg: var(--gray-1000);
+  --color-bg-elevated: var(--gray-950);
+  --color-surface: var(--gray-900);
+  --color-surface-2: var(--gray-850);
+  --color-skeleton: var(--gray-750);
+  --color-skeleton-soft: var(--gray-800);
+  --color-control: var(--gray-700);
+
+  --color-text: var(--gray-100);
+  --color-text-strong: var(--white);
+  --color-text-soft: var(--gray-200);
+  --color-text-muted: var(--gray-400);
+  --color-text-subtle: var(--gray-500);
+  --color-text-faint: var(--gray-600);
+
+  --color-border: rgb(255 255 255 / 0.1);
+  --color-border-soft: rgb(255 255 255 / 0.06);
+  --color-border-strong: rgb(255 255 255 / 0.2);
+  --color-overlay: rgb(10 10 10 / 0.72);
+
+  --color-accent: var(--lime-300);
+  --color-accent-soft: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --color-on-accent: var(--gray-1000);
+
+  /* ---------- Tipografía ---------- */
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-xs: 0.75rem;   /* 12 */
+  --text-sm: 0.875rem;  /* 14 */
+  --text-base: 1rem;    /* 16 */
+  --text-md: 1.0625rem; /* 17 */
+  --text-lg: 1.125rem;  /* 18 */
+  --text-xl: 1.375rem;  /* 22 */
+  --text-2xl: 2.25rem;  /* 36 */
+  --text-3xl: clamp(2.25rem, 1.6rem + 2.4vw, 4rem);       /* 36 → 64 */
+  --text-4xl: clamp(2.75rem, 1.8rem + 3.6vw, 4.5rem);     /* 44 → 72 */
+  --text-5xl: clamp(3.25rem, 1.8rem + 5.4vw, 6rem);       /* 52 → 96 */
+  --text-hero: clamp(4.5rem, 1.5rem + 11vw, 10.5rem);     /* 72 → 168 */
+
+  --leading-tight: 0.9;
+  --leading-snug: 1.1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  --tracking-tighter: -0.035em;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.06em;
+
+  /* ---------- Espaciado ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-18: 4.5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --section-y: clamp(5rem, 3rem + 6vw, 8.75rem);
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
+  --container-max: 90rem;
+
+  /* ---------- Radios ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 28px;
+  --radius-full: 999px;
+
+  /* ---------- Sombras ---------- */
+  --shadow-lg: 0 30px 80px rgb(0 0 0 / 0.7);
+  --shadow-xl: 0 40px 120px rgb(0 0 0 / 0.6);
+
+  /* ---------- Movimiento ---------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.77, 0, 0.18, 1);
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 300ms;
+  --duration-base: 500ms;
+  --duration-slow: 1100ms;
+  --duration-slower: 1600ms;
+
+  /* ---------- Capas ---------- */
+  --z-header: 20;
+}
+
+/* Variantes de acento: <html data-accent="amber"> */
+:root[data-accent='amber'] { --color-accent: var(--amber-300); }
+:root[data-accent='blue']  { --color-accent: var(--blue-300); }
+:root[data-accent='mono']  { --color-accent: var(--gray-100); }

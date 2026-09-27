@@ -1,0 +1,20 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 8 } = Astro.props;
+---
+
+<span class="status-dot" style={`--size:${size}px`} aria-hidden="true"></span>
+
+<style>
+  .status-dot {
+    display: inline-block;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--color-accent);
+    animation: pulse-ring 2.2s ease-out infinite;
+    flex-shrink: 0;
+  }
+</style>

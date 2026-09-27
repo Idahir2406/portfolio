@@ -1,0 +1,12 @@
+---
+/** Renderiza texto con la convención *énfasis* */
+import { parseEmphasis } from '@lib/utils/emphasis';
+
+interface Props {
+  text: string;
+}
+
+const segments = parseEmphasis(Astro.props.text);
+---
+
+{segments.map((s) => (s.emphasis ? <span class="emphasis">{s.text}</span> : s.text))}

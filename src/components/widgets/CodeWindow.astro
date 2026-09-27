@@ -1,0 +1,108 @@
+---
+import type { CodeStack, SiteSettings } from '@lib/cms/types';
+import WindowDots from './WindowDots.astro';
+
+interface Props {
+  site: SiteSettings;
+  stack: CodeStack[];
+  fileName: string;
+  comment: string;
+}
+
+const { site, stack, fileName, comment } = Astro.props;
+
+/** Cada línea es una lista de tokens [tipo, texto] */
+type Token = ['kw' | 'str' | 'cm' | 'tx', string];
+const str = (v: string): Token => ['str', `"${v}"`];
+const tx = (v: string): Token => ['tx', v];
+const joinStrings = (values: string[]): Token[] =>
+  values.flatMap((v, i) => (i < values.length - 1 ? [str(v), tx(', ')] : [str(v)]));
+
+const pad = Math.max(...stack.map((s) => s.key.length)) + 1;
+const langs = site.spokenLanguages.flatMap((l, i, arr): Token[] => [
+  tx(`${l.code}: `),
+  str(l.level),
+  ...(i < arr.length - 1 ? [tx(', ')] : []),
+]);
+
+const lines: Token[][] = [
+  [['kw', 'const'], tx(' engineer '), ['kw', '='], tx(' {')],
+  [tx('  name: '), str(`${site.firstName} ${site.lastName}`), tx(',')],
+  [tx('  role: '), str(site.role), tx(',')],
+  [tx('  focus: ['), ...joinStrings(site.focus), tx('],')],
+  [tx('  basedIn: '), str(site.location), tx(',')],
+  [tx('  languages: { '), ...langs, tx(' },')],
+  [tx('  stack: {')],
+  ...stack.map((s): Token[] => [tx(`    ${(s.key + ':').padEnd(pad + 1)}[`), ...joinStrings(s.items), tx('],')]),
+  [tx('  },')],
+  [tx('};')],
+  [],
+  [['cm', `// ${comment}`]],
+  [tx('engineer.build('), str("what's next"), tx(');')],
+];
+---
+
+<div class="code-window" data-reveal>
+  <div class="code-window__bar">
+    <WindowDots />
+    <span class="code-window__tab">{fileName}</span>
+  </div>
+  <pre class="code-window__body" aria-label={`Code snippet describing ${site.firstName}`}><code>{
+    lines.map((line, i) => (
+      <span class="line"><span class="ln">{String(i + 1).padStart(2, '0')}</span>{line.map(([type, text]) => <span class={`t-${type}`}>{text}</span>)}{i === lines.length - 1 && <span class="caret" aria-hidden="true" />}{'\n'}</span>
+    ))
+  }</code></pre>
+</div>
+
+<style>
+  .code-window {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-bg-elevated);
+    box-shadow: var(--shadow-xl);
+  }
+  .code-window__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--color-border);
+    background: #121212;
+  }
+  .code-window__tab {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    padding: 6px 12px;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .code-window__body {
+    padding: var(--space-7) var(--space-7) var(--space-8);
+    font-family: var(--font-mono);
+    font-size: clamp(0.75rem, 0.6rem + 0.45vw, 0.9375rem);
+    line-height: 1.85;
+    color: var(--color-text-soft);
+    overflow-x: auto;
+  }
+  .ln {
+    display: inline-block;
+    width: 3.5ch;
+    color: var(--color-text-faint);
+    user-select: none;
+  }
+  .t-kw { color: var(--color-text-muted); }
+  .t-str { color: var(--color-accent); }
+  .t-cm { color: var(--color-text-subtle); }
+  .caret {
+    display: inline-block;
+    width: 9px;
+    height: 1.1em;
+    margin-left: 4px;
+    vertical-align: -0.2em;
+    background: var(--color-text);
+    animation: blink 1.1s steps(1) infinite;
+  }
+</style>

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_portfolio_language",
+  "info": {
+    "displayName": "Language"
+  },
+  "options": {},
+  "attributes": {
+    "code": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    }
+  }
+}

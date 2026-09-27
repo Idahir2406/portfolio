@@ -1,0 +1,30 @@
+---
+/** Barra decorativa usada en los mockups de proyectos */
+interface Props {
+  width?: string;
+  height?: number;
+  tone?: 'default' | 'soft' | 'accent' | 'light';
+  radius?: number;
+}
+
+const { width = '100%', height = 10, tone = 'default', radius = 4 } = Astro.props;
+---
+
+<span
+  class:list={['skeleton', `skeleton--${tone}`]}
+  style={`--w:${width};--h:${height}px;--r:${radius}px`}
+  aria-hidden="true"></span>
+
+<style>
+  .skeleton {
+    display: block;
+    width: var(--w);
+    height: var(--h);
+    border-radius: var(--r);
+    flex-shrink: 0;
+  }
+  .skeleton--default { background: var(--color-skeleton); }
+  .skeleton--soft { background: var(--color-skeleton-soft); }
+  .skeleton--accent { background: var(--color-accent); }
+  .skeleton--light { background: var(--color-text); }
+</style>

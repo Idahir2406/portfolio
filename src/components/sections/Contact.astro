@@ -1,0 +1,55 @@
+---
+import type { ContactContent, SiteSettings } from '@lib/cms/types';
+import Container from '@components/ui/Container.astro';
+import Eyebrow from '@components/ui/Eyebrow.astro';
+import Heading from '@components/ui/Heading.astro';
+import Button from '@components/ui/Button.astro';
+import Footer from '@components/layout/Footer.astro';
+
+interface Props {
+  contact: ContactContent;
+  site: SiteSettings;
+}
+
+const { contact, site } = Astro.props;
+---
+
+<Container as="section" id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="contact__body" data-reveal>
+    <Eyebrow index={contact.index} label={contact.eyebrow} />
+    <Heading text={contact.title} size="hero" id="contact-title" />
+    <div class="contact__ctas">
+      {
+        contact.ctas.map((cta, i) => (
+          <Button
+            href={cta.href}
+            variant={i === 0 ? 'solid' : 'outline'}
+            size="lg"
+            icon="arrow-up-right"
+            external={cta.external}
+          >
+            {cta.label}
+          </Button>
+        ))
+      }
+    </div>
+  </div>
+  <Footer site={site} />
+</Container>
+
+<style>
+  .contact {
+    padding-block: var(--section-y) var(--space-12);
+    border-top: 1px solid var(--color-border-soft);
+  }
+  .contact__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+  .contact__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+</style>

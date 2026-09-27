@@ -1,0 +1,32 @@
+---
+import type { Experience, SectionCopy } from '@lib/cms/types';
+import Container from '@components/ui/Container.astro';
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import ExperienceRow from '@components/cards/ExperienceRow.astro';
+
+interface Props {
+  section: SectionCopy;
+  items: Experience[];
+}
+
+const { section, items } = Astro.props;
+---
+
+<Container as="section" id="experience" class="experience" aria-labelledby="experience-title">
+  <SectionHeader section={section} id="experience-title" />
+  <ol class="experience__list">
+    {items.map((item) => <ExperienceRow item={item} />)}
+  </ol>
+</Container>
+
+<style>
+  .experience {
+    padding-block: var(--space-16) var(--section-y);
+  }
+  .experience__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--color-border);
+  }
+</style>

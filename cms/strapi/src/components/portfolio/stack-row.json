@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_portfolio_stack_row",
+  "info": {
+    "displayName": "Stack row"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "json"
+    },
+    "variant": {
+      "type": "enumeration",
+      "enum": [
+        "sans",
+        "serif"
+      ],
+      "default": "sans"
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

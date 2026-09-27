@@ -1,0 +1,62 @@
+---
+import type { Project, SectionCopy } from '@lib/cms/types';
+import Container from '@components/ui/Container.astro';
+import SectionHeader from '@components/ui/SectionHeader.astro';
+import ProjectFeatured from '@components/cards/ProjectFeatured.astro';
+import ProjectCard from '@components/cards/ProjectCard.astro';
+
+interface Props {
+  section: SectionCopy;
+  projects: Project[];
+}
+
+const { section, projects } = Astro.props;
+const featured = projects.filter((p) => p.featured);
+const rest = projects.filter((p) => !p.featured);
+---
+
+<Container as="section" id="work" class="work" aria-labelledby="work-title">
+  <SectionHeader section={section} id="work-title" />
+
+  <div class="work__featured">
+    {featured.map((project, i) => <ProjectFeatured project={project} index={i + 1} reverse={i % 2 === 1} />)}
+  </div>
+
+  {
+    rest.length > 0 && (
+      <div class="work__grid">
+        {rest.map((project, i) => (
+          <ProjectCard project={project} index={featured.length + i + 1} />
+        ))}
+      </div>
+    )
+  }
+</Container>
+
+<style>
+  .work {
+    padding-block: var(--space-16) var(--section-y);
+  }
+  .work__featured {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-7);
+    margin-bottom: var(--space-7);
+  }
+  .work__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-7);
+  }
+
+  @media (max-width: 1100px) {
+    .work__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .work__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

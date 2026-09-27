@@ -1,0 +1,45 @@
+---
+import Emphasis from './Emphasis.astro';
+
+interface Props {
+  text: string;
+  level?: 1 | 2 | 3;
+  size?: 'md' | 'lg' | 'xl' | 'hero';
+  id?: string;
+}
+
+const { text, level = 2, size = 'xl', id } = Astro.props;
+const Tag = `h${level}` as 'h1' | 'h2' | 'h3';
+---
+
+<Tag class:list={['heading', `heading--${size}`]} id={id}>
+  <Emphasis text={text} />
+</Tag>
+
+<style>
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: var(--tracking-tight);
+    text-wrap: balance;
+  }
+  .heading--md {
+    font-size: var(--text-3xl);
+    line-height: 1;
+  }
+  .heading--lg {
+    font-size: var(--text-4xl);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
+  .heading--xl {
+    font-size: var(--text-5xl);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .heading--hero {
+    font-size: clamp(3.5rem, 1rem + 9vw, 9.5rem);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-tighter);
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 11 } = Astro.props;
+---
+
+<span class="dots" style={`--dot:${size}px`} aria-hidden="true">
+  <span></span><span></span><span></span>
+</span>
+
+<style>
+  .dots {
+    display: inline-flex;
+    gap: 8px;
+  }
+  .dots span {
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--color-control);
+  }
+</style>

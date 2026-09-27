@@ -1,0 +1,147 @@
+---
+import type { Project } from '@lib/cms/types';
+import ProjectMeta from './ProjectMeta.astro';
+import StatItem from './StatItem.astro';
+import TagList from '@components/ui/TagList.astro';
+import ProjectVisual from '@components/mocks/ProjectVisual.astro';
+
+interface Props {
+  project: Project;
+  index: number;
+  /** Visual a la izquierda en lugar de a la derecha */
+  reverse?: boolean;
+}
+
+const { project, index, reverse = false } = Astro.props;
+---
+
+<article class:list={['featured', 'card-hover', { 'featured--reverse': reverse }]} data-reveal>
+  <div class="featured__content">
+    <div class="featured__top">
+      <ProjectMeta index={index} category={project.category} period={project.period} />
+      <h3 class="featured__title">{project.title}</h3>
+      <p class="featured__summary">{project.summary}</p>
+
+      {
+        project.metrics.length > 0 && (
+          <dl class="featured__metrics">
+            {project.metrics.map((m) => (
+              <StatItem stat={m} size="md" />
+            ))}
+          </dl>
+        )
+      }
+
+      {
+        project.highlights.length > 0 && (
+          <ul class="featured__highlights">
+            {project.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      {project.description && <p class="featured__description">{project.description}</p>}
+    </div>
+    <TagList tags={project.tags} />
+  </div>
+
+  <div class="featured__visual">
+    <ProjectVisual project={project} showHint />
+  </div>
+</article>
+
+<style>
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--color-bg-elevated);
+  }
+  .featured--reverse {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .featured--reverse .featured__visual {
+    order: -1;
+    border-left: 0;
+    border-right: 1px solid var(--color-border);
+  }
+  .featured__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-10);
+    padding: clamp(var(--space-7), 4vw, var(--space-12));
+  }
+  .featured__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .featured__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-3xl);
+    line-height: 1;
+    letter-spacing: var(--tracking-tight);
+  }
+  .featured__summary {
+    font-size: var(--text-md);
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--color-text-muted);
+  }
+  .featured__description {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text-soft);
+  }
+  .featured__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding-block: var(--space-5);
+    border-block: 1px solid var(--color-border);
+  }
+  .featured__highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-text-soft);
+  }
+  .featured__highlights li {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .featured__highlights li::before {
+    content: '—';
+    color: var(--color-accent);
+  }
+  .featured__visual {
+    position: relative;
+    min-height: 540px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-left: 1px solid var(--color-border);
+  }
+
+  @media (max-width: 980px) {
+    .featured,
+    .featured--reverse {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .featured__visual,
+    .featured--reverse .featured__visual {
+      order: -1;
+      min-height: 380px;
+      border: 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+  }
+</style>

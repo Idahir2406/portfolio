@@ -1,0 +1,61 @@
+---
+import type { Project } from '@lib/cms/types';
+import ProjectMeta from './ProjectMeta.astro';
+import ProjectVisual from '@components/mocks/ProjectVisual.astro';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+---
+
+<article class="project-card card-hover" data-reveal>
+  <div class="project-card__visual">
+    <ProjectVisual project={project} />
+  </div>
+  <div class="project-card__body">
+    <ProjectMeta index={index} category={project.category} period={project.period} />
+    <h3 class="project-card__title">{project.title}</h3>
+    <p class="project-card__summary">{project.summary}</p>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--color-bg-elevated);
+  }
+  .project-card__visual {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .project-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1;
+    padding: var(--space-8);
+  }
+  .project-card__title {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.875rem, 1.5rem + 1vw, 2.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .project-card__summary {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    font-weight: 300;
+    color: var(--color-text-muted);
+  }
+</style>

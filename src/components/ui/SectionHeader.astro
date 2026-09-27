@@ -1,0 +1,42 @@
+---
+import type { SectionCopy } from '@lib/cms/types';
+import Eyebrow from './Eyebrow.astro';
+import Heading from './Heading.astro';
+
+interface Props {
+  section: SectionCopy;
+  id: string;
+}
+
+const { section, id } = Astro.props;
+---
+
+<header class="section-header" data-reveal>
+  <div class="section-header__main">
+    <Eyebrow index={section.index} label={section.eyebrow} />
+    <Heading text={section.title} id={id} />
+  </div>
+  {section.lead && <p class="section-header__lead">{section.lead}</p>}
+</header>
+
+<style>
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-8);
+    margin-bottom: var(--space-16);
+  }
+  .section-header__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .section-header__lead {
+    max-width: 20rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+</style>

@@ -1,0 +1,114 @@
+/* =========================================================================
+   Animaciones globales
+   - Entrada (hero): clases .anim-* con --delay
+   - Scroll reveal: [data-reveal] (solo si JS está activo → html.js)
+   ========================================================================= */
+
+@keyframes mask-up {
+  from { transform: translateY(110%); }
+  to   { transform: translateY(0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes drop-in {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes wipe-up {
+  from { clip-path: inset(100% 0 0 0); }
+  to   { clip-path: inset(0 0 0 0); }
+}
+@keyframes zoom-out {
+  from { transform: scale(1.18); }
+  to   { transform: scale(1); }
+}
+@keyframes draw-x {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 var(--color-accent-soft); }
+  70%  { box-shadow: 0 0 0 10px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.anim-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.anim-mask > span {
+  display: block;
+  animation: mask-up 1.2s var(--ease-out-expo) var(--delay, 0s) both;
+}
+.anim-fade {
+  animation: fade-up var(--duration-slow) var(--ease-soft) var(--delay, 0s) both;
+}
+.anim-drop {
+  animation: drop-in 1s var(--ease-soft) var(--delay, 0.2s) both;
+}
+.anim-wipe {
+  animation: wipe-up var(--duration-slower) var(--ease-in-out-quart) var(--delay, 0.3s) both;
+}
+.anim-zoom {
+  animation: zoom-out 2.2s var(--ease-out-expo) var(--delay, 0.3s) both;
+}
+.anim-draw {
+  transform-origin: left;
+  animation: draw-x 1.4s var(--ease-in-out-quart) var(--delay, 0.8s) both;
+}
+
+/* ---------- Scroll reveal ----------
+   Se usa animation (no transition) para no pisar las transiciones
+   de hover de cada componente. El hover usa `translate`, que es
+   independiente de `transform`. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(48px); }
+  to   { opacity: 1; transform: none; }
+}
+.js [data-reveal] {
+  opacity: 0;
+}
+.js [data-reveal].is-revealed {
+  animation: reveal-up 1.2s var(--ease-out-expo) var(--reveal-delay, 0s) both;
+}
+
+/* ---------- Hover de tarjetas ---------- */
+.card-hover {
+  transition:
+    border-color var(--duration-base) ease,
+    translate 0.7s var(--ease-out-expo);
+}
+.card-hover:hover {
+  border-color: rgb(255 255 255 / 0.22);
+  translate: 0 -6px;
+}
+.card-hover .shot {
+  transition: scale 1.2s var(--ease-out-expo);
+}
+.card-hover:hover .shot {
+  scale: 1.03;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,64 @@
+---
+import type { Experience } from '@lib/cms/types';
+
+interface Props {
+  item: Experience;
+}
+
+const { item } = Astro.props;
+---
+
+<li class="exp-row" data-reveal>
+  <span class="exp-row__period">{item.period}</span>
+  <h3 class="exp-row__company">{item.company}</h3>
+  <span class="exp-row__role">{item.role}</span>
+  <span class="exp-row__location">{item.location}</span>
+</li>
+
+<style>
+  .exp-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1.2fr) minmax(0, 1fr) 160px;
+    gap: var(--space-6);
+    align-items: baseline;
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--color-border);
+    transition:
+      background-color 0.4s ease,
+      padding 0.5s var(--ease-out-expo);
+  }
+  .exp-row:hover {
+    background: var(--color-surface);
+    padding-inline: var(--space-5);
+  }
+  .exp-row__period {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+  }
+  .exp-row__company {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--text-2xl);
+    line-height: 1.05;
+  }
+  .exp-row__role {
+    font-size: 0.9375rem;
+    color: var(--color-text-soft);
+  }
+  .exp-row__location {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    text-align: right;
+  }
+
+  @media (max-width: 980px) {
+    .exp-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    .exp-row__location {
+      text-align: left;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_portfolio_code_stack",
+  "info": {
+    "displayName": "Code stack"
+  },
+  "options": {},
+  "attributes": {
+    "key": {
+      "type": "string"
+    },
+    "items": {
+      "type": "json"
+    }
+  }
+}

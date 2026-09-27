@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import type { Media } from '@lib/cms/types';
+
+interface Props {
+  media: Media | null;
+  caption?: string;
+}
+
+const { media, caption = '01' } = Astro.props;
+---
+
+<figure class="portrait anim-wipe">
+  <div class="portrait__inner anim-zoom">
+    {
+      media ? (
+        <Image
+          src={media.url}
+          alt={media.alt}
+          width={media.width ?? 1200}
+          height={media.height ?? 1500}
+          loading="eager"
+          class="portrait__img"
+        />
+      ) : (
+        <svg class="portrait__placeholder" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="portrait-sil" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a3a3a" />
+              <stop offset="1" stop-color="#161616" />
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="210" r="78" fill="url(#portrait-sil)" />
+          <path d="M60 500c0-96 62-164 140-164s140 68 140 164z" fill="url(#portrait-sil)" />
+        </svg>
+      )
+    }
+  </div>
+  <figcaption class="portrait__caption">
+    <span>{media ? '' : '[ YOUR PHOTO — B&W, 4:5 ]'}</span>
+    <span>{caption}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-xs);
+    overflow: hidden;
+    background: var(--color-surface);
+  }
+  .portrait__inner {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 80% at 50% 0%, #2a2a2a 0%, #151515 55%, #0d0d0d 100%);
+  }
+  .portrait__img,
+  .portrait__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1);
+  }
+  .portrait__caption {
+    position: absolute;
+    inset: auto var(--space-5) 18px;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+</style>

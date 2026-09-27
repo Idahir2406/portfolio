@@ -1,0 +1,65 @@
+---
+/**
+ * Muestra la captura del proyecto si existe (CMS o local);
+ * si no, un mockup ilustrativo según `visual`.
+ */
+import { Image } from 'astro:assets';
+import type { Project } from '@lib/cms/types';
+import MarketplaceMock from './MarketplaceMock.astro';
+import MapListMock from './MapListMock.astro';
+import TranslationsMock from './TranslationsMock.astro';
+import AccessMock from './AccessMock.astro';
+import CalendarMock from './CalendarMock.astro';
+
+interface Props {
+  project: Project;
+  showHint?: boolean;
+}
+
+const { project, showHint = false } = Astro.props;
+
+const mocks = {
+  marketplace: MarketplaceMock,
+  'map-list': MapListMock,
+  translations: TranslationsMock,
+  access: AccessMock,
+  calendar: CalendarMock,
+} as const;
+
+const Mock = mocks[project.visual];
+---
+
+{
+  project.image ? (
+    <Image
+      class="visual-image shot"
+      src={project.image.url}
+      alt={project.image.alt}
+      width={project.image.width ?? 1600}
+      height={project.image.height ?? 1000}
+    />
+  ) : (
+    <>
+      <Mock />
+      {showHint && <span class="visual-hint">[ REPLACE WITH SCREENSHOT ]</span>}
+    </>
+  )
+}
+
+<style>
+  .visual-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .visual-hint {
+    position: absolute;
+    left: 48px;
+    bottom: 18px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-text-subtle);
+  }
+</style>

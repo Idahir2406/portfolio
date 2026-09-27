@@ -1,0 +1,70 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/geist';
+import '@fontsource/jetbrains-mono/400.css';
+import '@styles/global.css';
+
+import type { SiteSettings } from '@lib/cms/types';
+
+interface Props {
+  site: SiteSettings;
+  /** Variante de acento definida en tokens.css */
+  accent?: 'lime' | 'amber' | 'blue' | 'mono';
+}
+
+const { site, accent = 'lime' } = Astro.props;
+const { title, description, ogImage } = site.seo;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en" data-accent={accent === 'lime' ? undefined : accent}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Marca que JS está activo antes del primer pintado (evita parpadeo del reveal) -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <slot name="header" />
+    <main id="main">
+      <slot />
+    </main>
+
+    <script>
+      import { initReveal } from '../scripts/reveal';
+      initReveal();
+    </script>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        left: var(--space-4);
+        top: -100px;
+        z-index: 100;
+        padding: var(--space-3) var(--space-4);
+        background: var(--color-text);
+        color: var(--color-bg);
+        border-radius: var(--radius-sm);
+      }
+      .skip-link:focus {
+        top: var(--space-4);
+      }
+    </style>
+  </body>
+</html>

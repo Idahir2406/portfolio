@@ -1,0 +1,64 @@
+---
+import Icon from '@components/ui/Icon.astro';
+import Skeleton from '@components/ui/Skeleton.astro';
+
+const tiles = [
+  { w: '60%', bar: '80%', tone: 'accent' },
+  { w: '70%', bar: '45%', tone: 'light' },
+  { w: '50%', bar: '65%', tone: 'light' },
+] as const;
+---
+
+<div class="mock shot" aria-hidden="true">
+  {
+    tiles.map((t) => (
+      <div class="tile">
+        <Skeleton width={t.w} height={8} />
+        <span class="tile__bar">
+          <Skeleton width={t.bar} height={6} tone={t.tone} />
+        </span>
+      </div>
+    ))
+  }
+  <div class="auth">
+    <Icon name="lock" size={14} />
+    <Skeleton width="40%" height={8} />
+    <span class="auth__badge">2FA</span>
+  </div>
+</div>
+
+<style>
+  .mock {
+    position: absolute;
+    inset: 32px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+  .tile__bar {
+    margin-top: auto;
+  }
+  .auth {
+    grid-column: span 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+  }
+  .auth__badge {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+</style>
