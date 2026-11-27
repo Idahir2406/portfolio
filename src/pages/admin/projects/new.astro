@@ -1,0 +1,28 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { ProjectEditor } from '@components/admin/projects/ProjectEditor';
+import { requireSupabase } from '@lib/auth/admin';
+import { emptyProject } from '@lib/admin/records';
+
+export const prerender = false;
+
+// Los nuevos van al final de la lista.
+const { data } = await requireSupabase(Astro.locals)
+  .from('projects')
+  .select('sort_order')
+  .order('sort_order', { ascending: false })
+  .limit(1)
+  .maybeSingle();
+const initial = emptyProject((data?.sort_order ?? 0) + 1);
+---
+
+<AdminLayout title="New project">
+  <header class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow"><a href="/admin/projects">Projects</a> / new</p>
+      <h1 class="adm-title">New <em>project</em></h1>
+    </div>
+  </header>
+
+  <ProjectEditor client:load initial={initial} />
+</AdminLayout>

@@ -1,0 +1,25 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { HomeContentEditor } from '@components/admin/home/HomeContentEditor';
+import { requireSupabase } from '@lib/auth/admin';
+import { loadHomeContent } from '@lib/admin/records';
+
+export const prerender = false;
+
+const { data, error } = await requireSupabase(Astro.locals).from('home_content').select('*').eq('id', 1).maybeSingle();
+const { value, warning } = loadHomeContent(data);
+---
+
+<AdminLayout title="Home content">
+  <header class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow">Content</p>
+      <h1 class="adm-title">Home <em>content</em></h1>
+    </div>
+  </header>
+
+  {error && <p class="adm-alert adm-alert--error" role="alert">Could not load home content: {error.message}</p>}
+  {data && warning && <p class="adm-alert adm-alert--error" role="alert">{warning}</p>}
+
+  <HomeContentEditor client:load initial={value} />
+</AdminLayout>

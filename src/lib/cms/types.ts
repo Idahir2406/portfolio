@@ -1,7 +1,7 @@
 /**
  * Modelo de dominio del portafolio.
  * Es independiente de la fuente de datos: tanto el proveedor local como
- * Strapi deben devolver exactamente estas formas.
+ * Supabase deben devolver exactamente estas formas.
  *
  * Convención de énfasis: en títulos, el texto entre *asteriscos* se
  * renderiza en cursiva atenuada ("Products I've *built*").

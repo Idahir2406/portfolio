@@ -1,0 +1,34 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { LOGIN_ERRORS, isLoginErrorCode } from '@lib/auth/routes';
+
+export const prerender = false;
+
+const code = Astro.url.searchParams.get('error');
+const error = isLoginErrorCode(code) ? LOGIN_ERRORS[code] : null;
+---
+
+<AdminLayout title="Sign in" bare>
+  <main class="adm-login">
+    <section class="adm-login__card" aria-labelledby="login-title">
+      <div>
+        <p class="adm-eyebrow">Portfolio CMS</p>
+        <h1 class="adm-title" id="login-title">Sign <em>in</em></h1>
+      </div>
+
+      {error && <p class="adm-alert adm-alert--error" role="alert">{error}</p>}
+
+      <form class="adm-login__form" method="post" action="/api/auth/login">
+        <label class="adm-field">
+          <span class="adm-field__label">Email</span>
+          <input class="adm-input" type="email" name="email" autocomplete="username" required />
+        </label>
+        <label class="adm-field">
+          <span class="adm-field__label">Password</span>
+          <input class="adm-input" type="password" name="password" autocomplete="current-password" required />
+        </label>
+        <button class="adm-btn adm-btn--solid" type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+</AdminLayout>

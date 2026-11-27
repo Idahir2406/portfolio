@@ -1,12 +1,39 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
+import vercel from '@astrojs/vercel';
+import { cacheVercel } from '@astrojs/vercel/cache';
+import react from '@astrojs/react';
+import { loadEnv } from 'vite';
+
+// astro.config no ve import.meta.env: se lee .env con Vite para derivar el host de Storage.
+const { PUBLIC_SUPABASE_URL } = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
+const supabaseHost = PUBLIC_SUPABASE_URL ? new URL(PUBLIC_SUPABASE_URL).hostname : undefined;
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
   site: 'https://irvingpincay.dev', // TODO: cambia por tu dominio final
-  output: 'static',
+  // SSR: el contenido sale de Supabase en cada request (cacheado en el CDN de Vercel).
+  output: 'server',
+  adapter: vercel({
+    // Optimización de imágenes vía Vercel Image Optimization en producción.
+    imageService: true,
+  }),
+  // Route caching de Astro: Vercel-CDN-Cache-Control + Vercel-Cache-Tag (invalidable por tag).
+  cache: {
+    provider: cacheVercel(),
+  },
+  // React solo se usa en las islas de /admin; el sitio público no envía JS de React.
+  integrations: [react()],
+  env: {
+    schema: {
+      PUBLIC_SUPABASE_URL: envField.string({ context: 'client', access: 'public', optional: true }),
+      PUBLIC_SUPABASE_PUBLISHABLE_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
+    },
+  },
   image: {
-    // Permite optimizar imágenes servidas por Strapi (añade tu dominio de media)
-    remotePatterns: [{ protocol: 'https' }],
+    // Solo se optimizan imágenes públicas del bucket de Supabase Storage.
+    remotePatterns: supabaseHost
+      ? [{ protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/**' }]
+      : [],
   },
 });

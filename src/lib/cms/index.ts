@@ -1,39 +1,47 @@
 import type { ContentProvider, Portfolio } from './types';
 import { localProvider } from './providers/local';
-import { createStrapiProvider } from './providers/strapi';
+import { createSupabaseProvider } from './providers/supabase';
+import { getSupabaseConfig } from '@lib/supabase/config';
 
 export type * from './types';
 
-function resolveProvider(): ContentProvider {
-  const provider = import.meta.env.CMS_PROVIDER ?? 'local';
-
-  if (provider === 'strapi') {
-    const url = import.meta.env.STRAPI_URL;
-    if (!url) {
-      console.warn('[cms] CMS_PROVIDER=strapi pero falta STRAPI_URL. Usando contenido local.');
-      return localProvider;
-    }
-    return createStrapiProvider({ url, token: import.meta.env.STRAPI_TOKEN });
-  }
-
-  return localProvider;
+export interface PortfolioResult {
+  portfolio: Portfolio;
+  /** Proveedor que realmente sirvió el contenido */
+  source: string;
+  /** true si hubo que caer al contenido local por un error o falta de config */
+  fallback: boolean;
 }
 
-let cache: Promise<Portfolio> | null = null;
+function resolveProvider(): ContentProvider {
+  const config = getSupabaseConfig();
+  if (!config) {
+    console.warn('[cms] Faltan PUBLIC_SUPABASE_URL / PUBLIC_SUPABASE_PUBLISHABLE_KEY. Usando contenido local.');
+    return localProvider;
+  }
+  return createSupabaseProvider(config);
+}
 
 /**
  * Punto único de acceso al contenido. Los componentes nunca saben
- * de dónde vienen los datos. Si Strapi falla, se usa el contenido local.
+ * de dónde vienen los datos. Si Supabase falla, se usa el contenido local.
+ *
+ * Sin caché a nivel de módulo: en SSR el módulo vive entre requests y una
+ * promesa memoizada serviría contenido viejo para siempre. Llamar una vez
+ * por request; el cacheo real lo hace el CDN (Astro.cache en la página).
  */
-export function getPortfolio(): Promise<Portfolio> {
-  if (cache) return cache;
-
+export async function loadPortfolio(): Promise<PortfolioResult> {
   const provider = resolveProvider();
-  cache = provider.getPortfolio().catch((error: unknown) => {
+  try {
+    const portfolio = await provider.getPortfolio();
+    return { portfolio, source: provider.name, fallback: provider === localProvider };
+  } catch (error: unknown) {
     if (provider === localProvider) throw error;
     console.error(`[cms] Error en "${provider.name}", usando contenido local.`, error);
-    return localProvider.getPortfolio();
-  });
+    return { portfolio: await localProvider.getPortfolio(), source: localProvider.name, fallback: true };
+  }
+}
 
-  return cache;
+export async function getPortfolio(): Promise<Portfolio> {
+  return (await loadPortfolio()).portfolio;
 }

@@ -1,0 +1,25 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { SiteSettingsEditor } from '@components/admin/settings/SiteSettingsEditor';
+import { requireSupabase } from '@lib/auth/admin';
+import { loadSiteSettings } from '@lib/admin/records';
+
+export const prerender = false;
+
+const { data, error } = await requireSupabase(Astro.locals).from('site_settings').select('*').eq('id', 1).maybeSingle();
+const { value, warning } = loadSiteSettings(data);
+---
+
+<AdminLayout title="Site settings">
+  <header class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow">Global</p>
+      <h1 class="adm-title">Site <em>settings</em></h1>
+    </div>
+  </header>
+
+  {error && <p class="adm-alert adm-alert--error" role="alert">Could not load settings: {error.message}</p>}
+  {data && warning && <p class="adm-alert adm-alert--error" role="alert">{warning}</p>}
+
+  <SiteSettingsEditor client:load initial={value} />
+</AdminLayout>

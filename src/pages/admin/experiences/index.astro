@@ -1,0 +1,24 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { ExperiencesManager } from '@components/admin/experiences/ExperiencesManager';
+import { requireSupabase } from '@lib/auth/admin';
+import { loadExperiences } from '@lib/admin/records';
+
+export const prerender = false;
+
+const { data, error } = await requireSupabase(Astro.locals).from('experiences').select('*').order('sort_order');
+const experiences = loadExperiences(data ?? []);
+---
+
+<AdminLayout title="Experience">
+  <header class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow">Content</p>
+      <h1 class="adm-title">Experi<em>ence</em></h1>
+    </div>
+  </header>
+
+  {error && <p class="adm-alert adm-alert--error" role="alert">Could not load experience: {error.message}</p>}
+
+  <ExperiencesManager client:load initial={experiences} />
+</AdminLayout>

@@ -8,9 +8,16 @@ import Work from '@components/sections/Work.astro';
 import ExperienceSection from '@components/sections/ExperienceSection.astro';
 import Stack from '@components/sections/Stack.astro';
 import Contact from '@components/sections/Contact.astro';
-import { getPortfolio } from '@lib/cms';
+import { loadPortfolio } from '@lib/cms';
+import { PORTFOLIO_CACHE_TAG } from '@lib/cms/cache';
 
-const data = await getPortfolio();
+const { portfolio: data, fallback } = await loadPortfolio();
+
+// CDN: fresco 60 s, sirve stale hasta 10 min mientras revalida en segundo plano.
+// Si caímos al contenido local (Supabase caído), no se cachea para recuperarse en cuanto vuelva.
+if (Astro.cache.enabled && !fallback) {
+  Astro.cache.set({ maxAge: 60, swr: 600, tags: [PORTFOLIO_CACHE_TAG] });
+}
 ---
 
 <BaseLayout site={data.site}>

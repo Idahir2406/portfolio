@@ -1,0 +1,33 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { ProjectsManager } from '@components/admin/projects/ProjectsManager';
+import { requireSupabase } from '@lib/auth/admin';
+import { loadProjects } from '@lib/admin/records';
+
+export const prerender = false;
+
+const { data, error } = await requireSupabase(Astro.locals).from('projects').select('*').order('sort_order');
+const projects = loadProjects(data ?? []);
+const hidden = (data?.length ?? 0) - projects.length;
+---
+
+<AdminLayout title="Projects">
+  <header class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow">Content</p>
+      <h1 class="adm-title">Pro<em>jects</em></h1>
+    </div>
+    <a class="adm-btn adm-btn--solid" href="/admin/projects/new">+ New project</a>
+  </header>
+
+  {error && <p class="adm-alert adm-alert--error" role="alert">Could not load projects: {error.message}</p>}
+  {
+    hidden > 0 && (
+      <p class="adm-alert adm-alert--error" role="alert">
+        {hidden} project(s) have invalid stored data and are not listed.
+      </p>
+    )
+  }
+
+  <ProjectsManager client:load initial={projects} />
+</AdminLayout>

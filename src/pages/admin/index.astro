@@ -1,0 +1,54 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { requireSupabase } from '@lib/auth/admin';
+
+export const prerender = false;
+
+const supabase = requireSupabase(Astro.locals);
+
+const count = async (table: 'projects' | 'experiences', published?: boolean) => {
+  let query = supabase.from(table).select('id', { count: 'exact', head: true });
+  if (published !== undefined) query = query.eq('published', published);
+  const { count: total } = await query;
+  return total ?? 0;
+};
+
+const [projects, publishedProjects, experiences] = await Promise.all([
+  count('projects'),
+  count('projects', true),
+  count('experiences'),
+]);
+
+const cards = [
+  { href: '/admin/projects', value: projects, label: `Projects · ${publishedProjects} published` },
+  { href: '/admin/experiences', value: experiences, label: 'Experience entries' },
+  { href: '/admin/home', value: '¶', label: 'Home content — stats, about, sections' },
+  { href: '/admin/settings', value: '⚙', label: 'Site settings — identity, links, SEO' },
+];
+---
+
+<AdminLayout title="Dashboard">
+  <header class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow">Overview</p>
+      <h1 class="adm-title">Dash<em>board</em></h1>
+    </div>
+    <a class="adm-btn adm-btn--solid" href="/admin/projects/new">+ New project</a>
+  </header>
+
+  <div class="adm-grid">
+    {
+      cards.map((card) => (
+        <a class="adm-card" href={card.href}>
+          <span class="adm-card__value">{card.value}</span>
+          <span class="adm-card__label">{card.label}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  <p class="adm-muted" style="margin-top: var(--space-8)">
+    Changes are live on the public site within about a minute (CDN cache: 60 s, stale-while-revalidate 10 min; saves
+    request an immediate invalidation).
+  </p>
+</AdminLayout>

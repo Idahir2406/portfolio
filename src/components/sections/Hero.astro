@@ -12,7 +12,7 @@ const { site } = Astro.props;
 
 const facts = [
   { label: 'Based in', value: site.location },
-  { label: 'Focus', value: 'Architecture · Search · SEO' },
+  { label: 'Focus', value: site.focus.join(' · ') },
   { label: 'Languages', value: site.spokenLanguages.map((l) => l.label).join(' · ') },
 ];
 ---

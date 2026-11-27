@@ -1,0 +1,31 @@
+---
+import AdminLayout from '@layouts/AdminLayout.astro';
+import { ProjectEditor } from '@components/admin/projects/ProjectEditor';
+import { requireSupabase } from '@lib/auth/admin';
+import { loadProject } from '@lib/admin/records';
+
+export const prerender = false;
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const { id } = Astro.params;
+if (!id || !UUID.test(id)) return Astro.redirect('/admin/projects');
+
+const { data } = await requireSupabase(Astro.locals).from('projects').select('*').eq('id', id).maybeSingle();
+const loaded = loadProject(data);
+if (!loaded) return Astro.redirect('/admin/projects');
+
+const { id: projectId, ...initial } = loaded.value;
+---
+
+<AdminLayout title={`Edit ${initial.title || 'project'}`}>
+  <header class="adm-page-head">
+    <div>
+      <p class="adm-eyebrow"><a href="/admin/projects">Projects</a> / {initial.slug}</p>
+      <h1 class="adm-title">{initial.title || 'Untitled'}</h1>
+    </div>
+  </header>
+
+  {loaded.warning && <p class="adm-alert adm-alert--error" role="alert">{loaded.warning}</p>}
+
+  <ProjectEditor client:load id={projectId} initial={initial} />
+</AdminLayout>

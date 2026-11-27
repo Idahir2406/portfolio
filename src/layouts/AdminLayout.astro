@@ -1,0 +1,78 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/geist';
+import '@fontsource/jetbrains-mono/400.css';
+import '@styles/admin/admin.css';
+
+interface Props {
+  title: string;
+  /** Oculta el menú lateral (p. ej. en /admin/login) */
+  bare?: boolean;
+}
+
+const { title, bare = false } = Astro.props;
+const { pathname } = Astro.url;
+const user = Astro.locals.user;
+
+const nav = [
+  { href: '/admin', label: 'Dashboard' },
+  { href: '/admin/projects', label: 'Projects' },
+  { href: '/admin/experiences', label: 'Experience' },
+  { href: '/admin/home', label: 'Home content' },
+  { href: '/admin/settings', label: 'Site settings' },
+];
+
+const isCurrent = (href: string) =>
+  href === '/admin' ? pathname === '/admin' || pathname === '/admin/' : pathname.startsWith(href);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>{title} · Admin</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="adm">
+    {
+      bare ? (
+        <slot />
+      ) : (
+        <div class="adm-shell">
+          <aside class="adm-sidebar">
+            <a class="adm-brand" href="/admin">
+              <span class="adm-brand__mark" aria-hidden="true">IP</span>
+              <span class="adm-brand__label">CMS</span>
+            </a>
+            <nav class="adm-nav" aria-label="Admin">
+              {nav.map((item) => (
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <div class="adm-sidebar__footer">
+              <a class="adm-btn adm-btn--ghost adm-btn--sm" href="/" target="_blank" rel="noopener">
+                View site ↗
+              </a>
+              {user?.email && <span class="adm-sidebar__user">{user.email}</span>}
+              <form method="post" action="/api/auth/logout">
+                <button class="adm-btn adm-btn--sm" type="submit">
+                  Sign out
+                </button>
+              </form>
+            </div>
+          </aside>
+          <main class="adm-main" id="main">
+            <slot />
+          </main>
+        </div>
+      )
+    }
+  </body>
+</html>
