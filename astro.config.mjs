@@ -30,6 +30,13 @@ export default defineConfig({
   },
   // React solo se usa en las islas de /admin; el sitio público no envía JS de React.
   integrations: [react()],
+  vite: {
+    optimizeDeps: {
+      // Con pnpm, Vite no pre-empaqueta react-dom/client al hidratar las islas de /admin y sirve
+      // el CJS crudo ("does not provide an export named 'createRoot'"): las islas no hidratan.
+      include: ['react', 'react-dom', 'react-dom/client', 'react/jsx-runtime', 'react/jsx-dev-runtime'],
+    },
+  },
   env: {
     schema: {
       PUBLIC_SUPABASE_URL: envField.string({ context: 'client', access: 'public', optional: true }),
