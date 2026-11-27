@@ -3,10 +3,16 @@ import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import { cacheVercel } from '@astrojs/vercel/cache';
 import react from '@astrojs/react';
-import { loadEnv } from 'vite';
 
-// astro.config no ve import.meta.env: se lee .env con Vite para derivar el host de Storage.
-const { PUBLIC_SUPABASE_URL } = loadEnv(process.env.NODE_ENV ?? 'development', process.cwd(), '');
+// astro.config no ve import.meta.env. Se carga .env con Node (>= 20.12) para derivar el host de Storage.
+// No se importa 'vite': con pnpm no es dependencia directa y no resuelve.
+// En Vercel no hay .env: las variables ya vienen en process.env (loadEnvFile no sobrescribe).
+try {
+  process.loadEnvFile();
+} catch {
+  // .env opcional
+}
+const { PUBLIC_SUPABASE_URL } = process.env;
 const supabaseHost = PUBLIC_SUPABASE_URL ? new URL(PUBLIC_SUPABASE_URL).hostname : undefined;
 
 // https://docs.astro.build/en/reference/configuration-reference/
